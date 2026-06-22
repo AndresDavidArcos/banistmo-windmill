@@ -125,6 +125,7 @@ codebases: []
 workspaces:
   banistmo:
     baseUrl: http://localhost/
+    gitBranch: main
     # overrides:                           # override top-level sync options for this workspace
     #   skipSecrets: false
     #   includeSchedules: true

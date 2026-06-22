@@ -3,26 +3,8 @@ import time
 import requests
 import wmill
 import json
+import f.azure_release_orchestrator.utils as utils
 
-
-def obtener_auth_headers():
-    pat_token = wmill.get_variable("f/azure_release_orchestrator/banistmo_devops").strip()
-    user_pass = f":{pat_token}"
-    b64_encoded = base64.b64encode(user_pass.encode("utf-8")).decode("utf-8")
-    return {
-        "Authorization": f"Basic {b64_encoded}",  
-        "Content-Type": "application/json",
-    }
-
-def obtener_estado_release(ado_org: str, ado_project: str, release_id: int, headers: dict):
-    url = f"https://vsrm.dev.azure.com/{requests.utils.quote(ado_org)}/{requests.utils.quote(ado_project)}/_apis/release/releases/{release_id}?api-version=7.1-preview.8"
-    try:
-        response = requests.get(url, headers=headers, timeout=10)
-        if response.status_code != 200 or response.text.strip().startswith("<!DOCTYPE"):
-            return None
-        return response.json()
-    except Exception:
-        return None
 
 def diagnostico_y_aprobacion_failsafe(ado_org: str, ado_project: str, release_id: int, headers: dict):
     # 🕵️ STEP 1: Consultamos TODO lo relacionado con aprobaciones para este release_id sin filtros de estado
@@ -93,12 +75,12 @@ def main(azure_release_config: str, release_id: int, intervalo_monitoreo: int = 
     ado_org = config["ado_org"]
     ado_project = config["ado_project"]
     
-    headers = obtener_auth_headers()
+    headers = utils.obtener_auth_headers()
     compuerta_liberada = False
     
     print("⏳ [FASE 3/4] Foco en PROD-DEPLOY. Iniciando diagnóstico de compuertas...")
     while True:
-        release_data = obtener_estado_release(ado_org, ado_project, release_id, headers)
+        release_data = utils.obtener_estado_release(ado_org, ado_project, release_id, headers)
         if not release_data:
             time.sleep(intervalo_monitoreo)
             continue
