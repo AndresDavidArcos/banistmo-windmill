@@ -1,0 +1,3 @@
+description: 'Configuration JSON for Azure Release Orchestrator'
+value: "{\r\n  \"region\": \"us-east-1\",\r\n  \"ado_org\": \"banistmo\",\r\n  \"stack_name\": \"cfstk-0387-000-vultracker-infra-monitoring-vultracker\",\r\n  \"ado_project\": \"VP Servicios Corporativos\",\r\n  \"definition_id\": 4810\r\n}"
+is_secret: false

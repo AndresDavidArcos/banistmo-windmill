@@ -1,0 +1,19 @@
+summary: ''
+description: ''
+lock: '!inline f/azure_release_orchestrator/fase1_scan_iac.script.lock'
+kind: script
+schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  properties:
+    azure_release_config:
+      type: string
+      description: ''
+      default: null
+      originalType: string
+    intervalo_monitoreo:
+      type: integer
+      description: ''
+      default: 15
+  required:
+    - azure_release_config

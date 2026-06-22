@@ -1,0 +1,24 @@
+summary: ''
+description: ''
+lock: '!inline f/azure_release_orchestrator/fase2_approve_lead.script.lock'
+kind: script
+schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  properties:
+    azure_release_config:
+      type: string
+      description: ''
+      default: null
+      originalType: string
+    intervalo_monitoreo:
+      type: integer
+      description: ''
+      default: 15
+    release_id:
+      type: integer
+      description: ''
+      default: null
+  required:
+    - azure_release_config
+    - release_id
